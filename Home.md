@@ -41,7 +41,7 @@ spec:
  
 4. Install WebSphere Liberty Operator via OperatorHub:
 - From the OpenShift UI, click on `Operators` and then `OperatorHub`
-- In the search box type websphere liberty
+- In the search box type websphere liberty. Sometimes it takes few minutes for the CatalogSource to be loaded by OCP. The operator won't show up until the CatalogSource is loaded. 
 - Select the WebSphere Liberty operator and click Install
 - Complete the install with the default options
 
