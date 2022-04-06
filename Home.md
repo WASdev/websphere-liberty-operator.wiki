@@ -1,4 +1,4 @@
-WebSphere Liberty Operator
+# Install WebSphere Liberty Operator
 
 1. Create `ImageContentSourcePolicy` for mirroring (this is needed because Operator artifacts are built with production registry reference, but until we GA the images would only be in the staging registry):
  ```yaml
