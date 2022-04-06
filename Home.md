@@ -46,6 +46,6 @@ spec:
 - Complete the install with the default options
 
 5. Create custom resources (CRs) to deploy applications and to gather trace/dump:
-- sample CRs are 
+- Sample CRs are available from the OpenShift UI as well as in [this folder](https://github.com/WASdev/websphere-liberty-operator/tree/main/config/samples)
 - Configuration options within the CRs are same as Open Liberty Operator. 
 - Follow the [documentation](https://github.com/OpenLiberty/open-liberty-operator/blob/main/doc/user-guide-v1beta2.adoc#configuration) for Open Liberty Operator until the WebSphere Liberty documents are available 
