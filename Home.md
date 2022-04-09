@@ -16,9 +16,9 @@ spec:
       source: icr.io/cpopen
  ```
 
-2. Update your OpenShift cluster with global pull secret for the cp.stg.icr.io entitled registry:
+2. Update your OpenShift cluster with a global pull secret for the cp.stg.icr.io entitled registry:
  - Get an entitlement key to the IBM Entitled Container Fulfillment Registry. Log in to [MyIBM Container Software Library](https://wwwpoc.ibm.com/myibm/products-services/containerlibrary) with the IBMid and password that are associated with the entitled software. Click on 'View library' on the left and it should show that you have entitlement for 'all' IBM software. Follow the process under [Obtaining a staging entitlement key](https://github.ibm.com/alchemy-registry/image-iam/blob/master/obtaining_entitlement.md#obtaining-a-staging-entitlement-key) if you are not able to access the library or you don't have entitlement to 'all' IBM software.
- - In the Entitlement keys section, select Copy key to copy the entitlement key to the clipboard.
+ - In the Entitlement keys section, select `Copy key` to copy the entitlement key to the clipboard.
  - Use the console to configure the global pull secret with entitled registry (cp.stg.icr.io) credentials.
  - In the console, click `Workloads` > `Secrets` and select the `openshift-config` namespace.
  - Find the existing `pull-secret` secret.
@@ -35,17 +35,17 @@ metadata:
   namespace: openshift-marketplace
 spec:
   displayName: WebSphere Liberty Catalog
-  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:2ffaa922dabd94bf164ff72a92e19b7420e51fa710e82394cf6b82692f697780'
+  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:bc91c929d484a4a5618d2158a9a6df46767b82982b20ac42d7fee8766e17040e'
   sourceType: grpc
 ```
  
 4. Install WebSphere Liberty Operator via OperatorHub:
 - From the OpenShift UI, click on `Operators` and then `OperatorHub`
-- In the search box type websphere liberty. Sometimes it takes few minutes for the CatalogSource to be loaded by OCP. The operator won't show up until the CatalogSource is loaded. 
+- In the search box type `websphere liberty`. Sometimes it takes a few minutes for the CatalogSource to be loaded by OCP. The operator won't show up until the CatalogSource is loaded. 
 - Select the WebSphere Liberty operator and click Install
 - Complete the install with the default options
 
 5. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Sample CRs are available from the OpenShift UI as well as in [this folder](https://github.com/WASdev/websphere-liberty-operator/tree/main/config/samples)
-- Configuration options within the CRs are same as Open Liberty Operator. 
+- Configuration options within the CRs are the same as Open Liberty Operator. 
 - Follow the [documentation](https://github.com/OpenLiberty/open-liberty-operator/blob/main/doc/user-guide-v1beta2.adoc#configuration) for Open Liberty Operator until the WebSphere Liberty documents are available 
