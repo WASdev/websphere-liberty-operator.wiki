@@ -35,7 +35,7 @@ metadata:
   namespace: openshift-marketplace
 spec:
   displayName: WebSphere Liberty Catalog
-  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:e833dcd9cbeaedc5453696d47837e9d52f801ead96cadde52a080b77e62c88a5'
+  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:1daa87d8a39c3440709e38262a697c8a344c7600bf2c6f699a0d21d193ef89d4'
   sourceType: grpc
 ```
  
