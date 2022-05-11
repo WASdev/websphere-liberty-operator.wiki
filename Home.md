@@ -26,7 +26,7 @@ spec:
  - Select `Edit Secret`.
  - Click `Add Credentials` to add an entry for the entitled registry. Specify `cp.stg.icr.io` as the registry server address, `cp` as the username, and the entitlement key that you obtained in the previous step as the password.
 
-3. Add the CataloSource for WebSphere Liberty Operator:
+3. Add the CatalogSource for WebSphere Liberty Operator:
 <!--Use the latest release available [here](https://github.com/WASdev/websphere-liberty-operator/releases) as the tag name of the image (i.e. `1.0.0-20220405-1800`)-->
 ```yaml
 apiVersion: operators.coreos.com/v1alpha1
@@ -40,10 +40,20 @@ spec:
   sourceType: grpc
 ```
  
-4. Install WebSphere Liberty Operator via OperatorHub:
+4. Install or Upgrade the WebSphere Liberty Operator via OperatorHub:
+
+To Install the WebSphere Liberty Operator:
 - From the OpenShift UI, click on `Operators` and then `OperatorHub`
 - In the search box type `websphere liberty`. Sometimes it takes a few minutes for the CatalogSource to be loaded by OCP. The operator won't show up until the CatalogSource is loaded. 
 - Select the WebSphere Liberty operator and click Install
+- Complete the install with the default options
+
+To Upgrade the WebSphere Liberty Operator:
+- Uninstall the WLO Operator
+- Go to Administration > CustomResourceDefinitions
+- Find `CatalogSource`
+- Click on Instances and find `wlo-catalog`
+- Either update image SHA value from wiki or just delete `wlo-catalog` instance and recreate from the wiki page with the latest sha value
 - Complete the install with the default options
 
 5. Create custom resources (CRs) to deploy applications and to gather trace/dump:
