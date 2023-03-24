@@ -1,5 +1,7 @@
 # Install WebSphere Liberty Operator Development driver (for testing and demo purposes only)
 
+**Note: This driver is for testing and demo purposes only. Use the instructions at https://ibm.biz/wlo-docs for installing production-ready versions of WebSphere Liberty Operator that are available from the IBM Operators Catalog.**
+
 1. Create `ImageContentSourcePolicy` for mirroring (this is needed because Operator artifacts are built with production registry reference, but until we GA the images would only be in the staging registry):
  ```yaml
 apiVersion: operator.openshift.io/v1alpha1
