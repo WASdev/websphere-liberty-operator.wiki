@@ -2,7 +2,18 @@
 
 **Note: This driver is for testing and demo purposes only. Use the instructions at https://ibm.biz/wlo-docs for installing production-ready versions of WebSphere Liberty Operator that are available from the IBM Operators Catalog.**
 
-1. Create `ImageContentSourcePolicy` for mirroring (this is needed because Operator artifacts are built with production registry reference, but until we GA the images would only be in the staging registry):
+1. Update your OpenShift cluster with a global pull secret for the cp.stg.icr.io entitled registry:
+ - Get an entitlement key to the IBM Entitled Container Fulfillment Registry. Log in to [MyIBM Container Software Library](https://wwwpoc.ibm.com/myibm/products-services/containerlibrary) with the IBMid and password that are associated with the entitled software. Click on 'View library' on the left and it should show that you have entitlement for 'all' IBM software. Follow the process under [Obtaining a staging entitlement key](https://github.ibm.com/alchemy-registry/image-iam/blob/master/obtaining_entitlement.md#obtaining-a-staging-entitlement-key) if you are not able to access the library or you don't have entitlement to 'all' IBM software.
+ - In the Entitlement keys section, select `Copy key` to copy the entitlement key to the clipboard.
+ - Use the console to configure the global pull secret with entitled registry (cp.stg.icr.io) credentials.
+ - In the console, click `Workloads` > `Secrets` and select the `openshift-config` namespace.
+ - Find the existing `pull-secret` secret.
+ - Select `Edit Secret`.
+ - Click `Add Credentials` to add an entry for the entitled registry. Specify `cp.stg.icr.io` as the registry server address, `cp` as the username, and the entitlement key that you obtained in the previous step as the password.
+
+2. To install the Operator using Operator Lifecycle Manager (OLM). Skip 2.1, 2.2 and 2.3 and follow step 3 if you want to use the kustomize-based install option:
+
+2.1. Create `ImageContentSourcePolicy` for mirroring (this is needed because Operator artifacts are built with production registry reference, but until we GA the images would only be in the staging registry):
  ```yaml
 apiVersion: operator.openshift.io/v1alpha1
 kind: ImageContentSourcePolicy
@@ -19,16 +30,7 @@ spec:
  ```
 (To apply the resources, create a file and then copy and paste the contents above on your oc enabled system and run oc apply -f \<fileName>\)
 
-2. Update your OpenShift cluster with a global pull secret for the cp.stg.icr.io entitled registry:
- - Get an entitlement key to the IBM Entitled Container Fulfillment Registry. Log in to [MyIBM Container Software Library](https://wwwpoc.ibm.com/myibm/products-services/containerlibrary) with the IBMid and password that are associated with the entitled software. Click on 'View library' on the left and it should show that you have entitlement for 'all' IBM software. Follow the process under [Obtaining a staging entitlement key](https://github.ibm.com/alchemy-registry/image-iam/blob/master/obtaining_entitlement.md#obtaining-a-staging-entitlement-key) if you are not able to access the library or you don't have entitlement to 'all' IBM software.
- - In the Entitlement keys section, select `Copy key` to copy the entitlement key to the clipboard.
- - Use the console to configure the global pull secret with entitled registry (cp.stg.icr.io) credentials.
- - In the console, click `Workloads` > `Secrets` and select the `openshift-config` namespace.
- - Find the existing `pull-secret` secret.
- - Select `Edit Secret`.
- - Click `Add Credentials` to add an entry for the entitled registry. Specify `cp.stg.icr.io` as the registry server address, `cp` as the username, and the entitlement key that you obtained in the previous step as the password.
-
-3. Add the CatalogSource for WebSphere Liberty Operator:
+2.2. Add the CatalogSource for WebSphere Liberty Operator:
 <!--Use the latest release available [here](https://github.com/WASdev/websphere-liberty-operator/releases) as the tag name of the image (i.e. `1.0.0-20220405-1800`)-->
 ```yaml
 apiVersion: operators.coreos.com/v1alpha1
@@ -38,19 +40,19 @@ metadata:
   namespace: openshift-marketplace
 spec:
   displayName: WebSphere Liberty Catalog
-  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:3901b6605900b9644f056efbafcb710f75b6283d33ab863965dfe1bef78135a8'
+  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:05649f8b581ef2f8c43a414ea3b2badc83b99ebb15a06520d2a554ab1f9e27e1'
   sourceType: grpc
 ```
  
-4. Install or Upgrade the WebSphere Liberty Operator via OperatorHub:
+2.3. Install or Upgrade the WebSphere Liberty Operator via OperatorHub:
 
-To Install the WebSphere Liberty Operator:
+2.3.1. To Install the WebSphere Liberty Operator:
 - From the OpenShift UI, click on `Operators` and then `OperatorHub`
 - In the search box type `websphere liberty`. Sometimes it takes a few minutes for the CatalogSource to be loaded by OCP. The operator won't show up until the CatalogSource is loaded. 
 - Select the WebSphere Liberty operator and click Install
 - Complete the install with the default options
 
-To Upgrade the WebSphere Liberty Operator:
+2.3.2. To Upgrade the WebSphere Liberty Operator:
 - Uninstall the WLO Operator
 - Go to Administration > CustomResourceDefinitions
 - Find `CatalogSource`
@@ -58,7 +60,10 @@ To Upgrade the WebSphere Liberty Operator:
 - Either update image SHA value from wiki or just delete `wlo-catalog` instance and recreate from the wiki page with the latest sha value
 - Complete the install with the default options
 
-5. Create custom resources (CRs) to deploy applications and to gather trace/dump:
+3. To install the Operator using kustomize, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/120-20230406-1100/internal/deploy/kustomize/daily
+
+4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Sample CRs are available from the OpenShift UI as well as in [this folder](https://github.com/WASdev/websphere-liberty-operator/tree/main/config/samples)
 - Configuration options within the CRs are the same as Open Liberty Operator. 
-- Follow the [documentation](https://github.com/OpenLiberty/open-liberty-operator/blob/main/doc/user-guide-v1beta2.adoc#configuration) for Open Liberty Operator until the WebSphere Liberty documents are available 
+<!-- - Follow the [documentation](https://github.com/OpenLiberty/open-liberty-operator/blob/main/doc/user-guide-v1beta2.adoc#configuration) for Open Liberty Operator until the WebSphere Liberty documents are available -->
+- Follow the documentation at https://www.ibm.com/docs/en/was-liberty/base?topic=operator-using-websphere-liberty
