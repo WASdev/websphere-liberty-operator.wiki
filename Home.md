@@ -27,6 +27,9 @@ spec:
     - mirrors:
       - cp.stg.icr.io/cp
       source: icr.io/cpopen
+    - mirrors:
+      - cp.stg.icr.io/cp
+      source: icr.io/appcafe
  ```
 (To apply the resources, create a file and then copy and paste the contents above on your oc enabled system and run oc apply -f \<fileName>\)
 
