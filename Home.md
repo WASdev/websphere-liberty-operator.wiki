@@ -42,8 +42,8 @@ metadata:
   name: wlo-catalog
   namespace: openshift-marketplace
 spec:
-  displayName: WebSphere Liberty Catalog
-  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:93b5f8bda2148e37b7135167130201efc5d85cc156124c0ecfd80ea59ed55d67'
+  displayName: WebSphere Liberty Catalog 1.2.1-rc.1
+  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:6080b3e1d2ac56976dc848c06aa99055701fd5a466f89622d226c802627881c2'
   sourceType: grpc
 ```
  
@@ -63,7 +63,9 @@ spec:
 - Either update image SHA value from wiki or just delete `wlo-catalog` instance and recreate from the wiki page with the latest sha value
 - Complete the install with the default options
 
-3. To install the Operator using kustomize, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.2.0/internal/deploy/kustomize/daily
+3. Alternative install options:
+- To install the Operator using kubectl, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.2.1-rc/internal/deploy/kubectl
+- To install the Operator using kustomize, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.2.1-rc/internal/deploy/kustomize/daily
 
 4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Sample CRs are available from the OpenShift UI as well as in [this folder](https://github.com/WASdev/websphere-liberty-operator/tree/main/config/samples)
