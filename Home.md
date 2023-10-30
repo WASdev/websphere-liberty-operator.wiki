@@ -42,8 +42,8 @@ metadata:
   name: wlo-catalog
   namespace: openshift-marketplace
 spec:
-  displayName: WebSphere Liberty Catalog 1.2.2-rc.1
-  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:fd193d88101d4def65a37ec3043307c7324fe5ec769ad9c1cfc88ac597a5ada8'
+  displayName: WebSphere Liberty Catalog 1.3.0-rc.3
+  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:2030437e38097b8f47fd52a9550e6206229bb8093c82c96b53879e26406e2915'
   sourceType: grpc
 ```
  
@@ -64,9 +64,11 @@ spec:
 - Complete the install with the default options
 
 3. Alternative install options:
-- To install the Operator using kubectl, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.2.2-rc/internal/deploy/kubectl
-- To install the Operator using kustomize, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.2.2-rc/internal/deploy/kustomize/daily
-- To install the Operator in air gapped environments, follow the steps for [Installing in an air gap environment](https://www.ibm.com/docs/en/was-liberty/base?topic=operator-installing-in-air-gap-environment) using the pre-release file at https://github.ibm.com/IBMPrivateCloud/cloud-pak/blob/master/repo/case/ibm-websphere-liberty/1.2.2/ibm-websphere-liberty-1.2.2.tgz
+- To install the Operator using kubectl, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.3.0-rc/internal/deploy/kubectl
+- To install the Operator using kustomize, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.3.0-rc/internal/deploy/kustomize/daily
+- Air gap install instructions will be added once available
+<!--
+- To install the Operator in air gapped environments, follow the steps for [Installing in an air gap environment](https://www.ibm.com/docs/en/was-liberty/base?topic=operator-installing-in-air-gap-environment) using the pre-release file at https://github.ibm.com/IBMPrivateCloud/cloud-pak/blob/master/repo/case/ibm-websphere-liberty/1.2.2/ibm-websphere-liberty-1.2.2.tgz-->
 
 4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Sample CRs are available from the OpenShift UI as well as in [this folder](https://github.com/WASdev/websphere-liberty-operator/tree/main/config/samples)
