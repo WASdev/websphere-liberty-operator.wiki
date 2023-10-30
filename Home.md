@@ -74,4 +74,29 @@ spec:
 - Sample CRs are available from the OpenShift UI as well as in [this folder](https://github.com/WASdev/websphere-liberty-operator/tree/main/config/samples)
 - Configuration options within the CRs are the same as Open Liberty Operator. 
 <!-- - Follow the [documentation](https://github.com/OpenLiberty/open-liberty-operator/blob/main/doc/user-guide-v1beta2.adoc#configuration) for Open Liberty Operator until the WebSphere Liberty documents are available -->
-- Follow the documentation at https://www.ibm.com/docs/en/was-liberty/base?topic=operator-using-websphere-liberty
+
+
+Follow the documentation at https://www.ibm.com/docs/en/was-liberty/base?topic=operator-using-websphere-liberty
+
+# New features in 1.3.0:
+
+**LTPA initial support** 
+
+- Without this support, each Liberty server will generate an LTPA key at runtime automatically, this means users would be prompted to login even once a user authenticates with one of the Liberty server instance. As this is Liberty-specific, this support is only added for WLO and OLO, but not RCO.
+- By default this is disabled. Enable this for each WebSphereLibertyApplication by setting `.spec.manageLTPA` to `true`
+- A single LTPA key is used per namespace. This allows all microservices/applications in that namespace to share the LTPA key
+- If for some reasons the users need to revoke an LTPA key, we plan to document that it can be done by deleting the following secret: `wlo-managed-ltpa` if using WLO or `olo-managed-ltpa` if using OLO
+
+- Note that the following are not in scope in this release, but plan to consider supporting in a future release:
+  - LTPA key rotation (waiting for the Liberty runtime to add support for rotation first)
+  - Using an LTPA across multiple namespaces (if it can be supported without permission/privilege escalation)
+  
+**Enhanced zone support**
+
+- By default, the Operators now set affinity and other policies to efficiently spread the application workloads and traffic across multiple zones. 
+- This is enabled by default. As before, affinity policies can be customized/overridden by using `.spec.affinity.*` 
+
+**Service Account** 
+
+- By default, service account token is mounted. But users can now set `.spec.serviceAccount.mountToken` to disable mounting the token into the application pods
+- `.spec.serviceAccountName` is now deprecated. Operator still looks up its value, but users should switch to using `.spec.serviceAccount.name` going-forward.
