@@ -42,8 +42,8 @@ metadata:
   name: wlo-catalog
   namespace: openshift-marketplace
 spec:
-  displayName: WebSphere Liberty Catalog 1.3.0-rc.3
-  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:2030437e38097b8f47fd52a9550e6206229bb8093c82c96b53879e26406e2915'
+  displayName: WebSphere Liberty Catalog 1.3.0-rc.4
+  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:b155fa2cfc059d5901a954e95bcb119202c272b042092c00ac87f218c416c8e2'
   sourceType: grpc
 ```
  
