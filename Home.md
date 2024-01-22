@@ -39,8 +39,8 @@ metadata:
   name: wlo-catalog
   namespace: openshift-marketplace
 spec:
-  displayName: WebSphere Liberty Catalog 1.3.0-rc.5
-  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:f04ea10bd44698a8e7766c28bd2df69ecf6f08ab6460e7144bb6ae7b3050e5e3'
+  displayName: WebSphere Liberty Catalog 1.3.1-rc.3
+  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:2aadb6910bc176417b76c62731ede00dbe90f8a99e846345c01dff6af6eb8e39'
   sourceType: grpc
 ```
  
@@ -61,10 +61,10 @@ spec:
 - Complete the install with the default options
 
 3. Alternative install options:
-- To install the Operator using kubectl, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.3.0-rc/internal/deploy/kubectl
-- To install the Operator using kustomize, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.3.0-rc/internal/deploy/kustomize/daily
+- To install the Operator using kubectl, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.3.1-rc/internal/deploy/kubectl
+- To install the Operator using kustomize, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.3.1-rc/internal/deploy/kustomize/daily
 - Air gap install instructions will be added once available
-- To install the Operator in air gapped environments, follow the steps for [Installing in an air gap environment](https://www.ibm.com/docs/en/was-liberty/base?topic=operator-installing-in-air-gap-environment) using the pre-release file at https://github.ibm.com/IBMPrivateCloud/cloud-pak/blob/master/repo/case/ibm-websphere-liberty/1.3.0/ibm-websphere-liberty-1.3.0.tgz
+- To install the Operator in air gapped environments, follow the steps for [Installing in an air gap environment](https://www.ibm.com/docs/en/was-liberty/base?topic=operator-installing-in-air-gap-environment) using the pre-release file at <todo_add_link>
 
 4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Sample CRs are available from the OpenShift UI as well as in [this folder](https://github.com/WASdev/websphere-liberty-operator/tree/main/config/samples)
@@ -73,26 +73,3 @@ spec:
 
 
 Follow the documentation at https://www.ibm.com/docs/en/was-liberty/base?topic=operator-using-websphere-liberty
-
-# New features in 1.3.0:
-
-**LTPA initial support** 
-
-- Without this support, each Liberty server will generate an LTPA key at runtime automatically, this means users would be prompted to login even once a user authenticates with one of the Liberty server instance. As this is Liberty-specific, this support is only added for WLO and OLO, but not RCO.
-- By default this is disabled. Enable this for each WebSphereLibertyApplication by setting `.spec.manageLTPA` to `true`
-- A single LTPA key is used per namespace. This allows all microservices/applications in that namespace to share the LTPA key
-- If for some reasons the users need to revoke an LTPA key, we plan to document that it can be done by deleting the following secret: `wlo-managed-ltpa` if using WLO or `olo-managed-ltpa` if using OLO
-
-- Note that the following are not in scope in this release, but plan to consider supporting in a future release:
-  - LTPA key rotation (waiting for the Liberty runtime to add support for rotation first)
-  - Using an LTPA across multiple namespaces (if it can be supported without permission/privilege escalation)
-  
-**Enhanced zone support**
-
-- By default, the Operators now set affinity and other policies to efficiently spread the application workloads and traffic across multiple zones. 
-- This is enabled by default. As before, affinity policies can be customized/overridden by using `.spec.affinity.*` 
-
-**Service Account** 
-
-- By default, service account token is mounted. But users can now set `.spec.serviceAccount.mountToken` to disable mounting the token into the application pods
-- `.spec.serviceAccountName` is now deprecated. Operator still looks up its value, but users should switch to using `.spec.serviceAccount.name` going-forward.
