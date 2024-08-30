@@ -100,6 +100,6 @@ spec:
 
 The Operator will handle mounting the encryption key into the app and enable the necessary Liberty server configuration to use it. 
 
-When `.spec.manageLTPA` is also enabled, then the password of the LTPA key will be encrypted with the specified key by the Operator.
+LTPA support from 1.3 should continue to work as before. When `.spec.manageLTPA` is enabled with `.spec.managePasswordEncryption`, then the password of the LTPA key will also be encrypted with the specified key by the Operator.
 
 
