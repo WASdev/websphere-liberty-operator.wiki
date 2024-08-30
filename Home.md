@@ -73,3 +73,33 @@ spec:
 
 
 Follow the documentation at https://www.ibm.com/docs/en/was-liberty/base?topic=operator-using-websphere-liberty
+
+---
+
+#### Password Encryption support in 1.4.0
+
+To enable the password encryption support:
+1. Create a Secret named `wlp-password-encryption-key` in the same namespace as the WebSphereLibertyApplication CR instance. Within the secret, the encryption key must be specified using `passwordEncryptionKey`. Note that the encryption key will be shared by all CR instances, that enable password encryption, in the namespace.
+
+```
+apiVersion: v1
+kind: Secret
+metadata:
+  name: wlp-password-encryption-key
+type: Opaque
+stringData:
+  passwordEncryptionKey: randomkey
+```
+
+2. Set `.spec.managePasswordEncryption` to `true` in the CR.
+
+```
+spec:
+  managePasswordEncryption: true
+```
+
+The Operator will handle mounting the encryption key into the app and enable the necessary Liberty server configuration to use it. 
+
+When `.spec.manageLTPA` is also enabled, then the password of the LTPA key will be encrypted with the specified key by the Operator.
+
+
