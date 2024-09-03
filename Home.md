@@ -76,7 +76,9 @@ Follow the documentation at https://www.ibm.com/docs/en/was-liberty/base?topic=o
 
 ---
 
-#### Password Encryption support in 1.4.0
+## New features in 1.4.0
+
+### Password Encryption support
 
 To enable the password encryption support:
 1. Create a Secret named `wlp-password-encryption-key` in the same namespace as the WebSphereLibertyApplication CR instance. Within the secret, the encryption key must be specified using `passwordEncryptionKey`. Note that the encryption key will be shared by all CR instances, that enable password encryption, in the namespace.
@@ -102,4 +104,43 @@ The Operator will handle mounting the encryption key into the app and enable the
 
 LTPA support from 1.3 should continue to work as before. When `.spec.manageLTPA` is enabled with `.spec.managePasswordEncryption`, then the password of the LTPA key will also be encrypted with the specified key by the Operator.
 
+
+---
+
+### Configure DNS
+
+DNS can be configured in OpenLibertyApplication CR using the new fields:
+- `.spec.dns.config`: The DNS Config for the application pod.
+- `.spec.dns.policy`: The DNS Policy for the application pod. Defaults to ClusterFirst.
+
+Example:
+```
+spec:
+  dns:
+    config:
+      nameservers:
+        - 8.8.8.8
+        - 1.1.1.1
+    policy: None
+```
+
+Refer to the Kubernetes documentation for general information on [DNS Config](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#pod-dns-config) and [DNS Policy](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#pod-s-dns-policy).
+
+---
+
+### Tolerations
+
+Tolerations can be configured in OpenLibertyApplication CR using the new field:
+- `.spec.dns.tolerations`: Tolerations to be added to application pods. Tolerations allow the scheduler to schedule pods on nodes with matching taints.
+
+Example:
+```
+spec:
+  tolerations:
+  - key: "key1"
+    operator: "Equal"
+    value: "value1"
+```
+
+Refer to the Kubernetes documentation for general information on [Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/).
 
