@@ -109,7 +109,7 @@ LTPA support from 1.3 should continue to work as before. When `.spec.manageLTPA`
 
 ### Configure DNS
 
-DNS can be configured in OpenLibertyApplication CR using the new fields:
+DNS can be configured in WebSphereLibertyApplication CR using the new fields:
 - `.spec.dns.config`: The DNS Config for the application pod.
 - `.spec.dns.policy`: The DNS Policy for the application pod. Defaults to ClusterFirst.
 
@@ -130,7 +130,7 @@ Refer to the Kubernetes documentation for general information on [DNS Config](ht
 
 ### Tolerations
 
-Tolerations can be configured in OpenLibertyApplication CR using the new field:
+Tolerations can be configured in WebSphereLibertyApplication CR using the new field:
 - `.spec.dns.tolerations`: Tolerations to be added to application pods. Tolerations allow the scheduler to schedule pods on nodes with matching taints.
 
 Example:
