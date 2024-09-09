@@ -131,7 +131,7 @@ Refer to the Kubernetes documentation for general information on [DNS Config](ht
 ### Tolerations
 
 Tolerations can be configured in WebSphereLibertyApplication CR using the new field:
-- `.spec.dns.tolerations`: Tolerations to be added to application pods. Tolerations allow the scheduler to schedule pods on nodes with matching taints.
+- `.spec.tolerations`: Tolerations to be added to application pods. Tolerations allow the scheduler to schedule pods on nodes with matching taints.
 
 Example:
 ```
