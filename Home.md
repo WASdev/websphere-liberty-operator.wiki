@@ -39,8 +39,8 @@ metadata:
   name: wlo-catalog
   namespace: openshift-marketplace
 spec:
-  displayName: WebSphere Liberty Catalog 1.4.0-rc.3
-  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:071a44606c2beea7b842685472031ffd9923ef042fc5fef7bbd5c53b28060fb8'
+  displayName: WebSphere Liberty Catalog 1.4.1-rc.1
+  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:9b41e73aaaabbd3042688f5fe3ee3c7bf2d53b5ae28dc69ccd103282e7a4e570'
   sourceType: grpc
 ```
  
@@ -60,13 +60,14 @@ spec:
 - Either update image SHA value from wiki or just delete `wlo-catalog` instance and recreate from the wiki page with the latest sha value
 - Complete the install with the default options
 
+<!--
 3. Alternative install options:
 - To install the Operator using kubectl, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.4.0-rc/internal/deploy/kubectl
 - To install the Operator using kustomize, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.4.0-rc/internal/deploy/kustomize/daily
 <!-- - Air gap install instructions will be added once available --> 
 - To install the Operator in air gapped environments, follow the steps for [Installing in an air gap environment](https://www.ibm.com/docs/en/was-liberty/base?topic=operator-installing-in-air-gap-environment) using the pre-release file at https://github.ibm.com/IBMPrivateCloud/cloud-pak/blob/master/repo/case/ibm-websphere-liberty/1.4.0/ibm-websphere-liberty-1.4.0.tgz
-
-4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
+-->
+3. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Sample CRs are available from the OpenShift UI as well as in [this folder](https://github.com/WASdev/websphere-liberty-operator/tree/main/config/samples)
 - Configuration options within the CRs are the same as Open Liberty Operator. 
 <!-- - Follow the [documentation](https://github.com/OpenLiberty/open-liberty-operator/blob/main/doc/user-guide-v1beta2.adoc#configuration) for Open Liberty Operator until the WebSphere Liberty documents are available -->
@@ -74,6 +75,7 @@ spec:
 
 Follow the documentation at https://www.ibm.com/docs/en/was-liberty/base?topic=operator-using-websphere-liberty
 
+<!--
 ---
 
 ## New features in 1.4.0
@@ -144,3 +146,4 @@ spec:
 
 Refer to the Kubernetes documentation for general information on [Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/).
 
+-->
