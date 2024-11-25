@@ -64,7 +64,6 @@ spec:
 3. Alternative install options:
 - To install the Operator using kubectl, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.4.0-rc/internal/deploy/kubectl
 - To install the Operator using kustomize, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.4.0-rc/internal/deploy/kustomize/daily
-<!-- - Air gap install instructions will be added once available --> 
 - To install the Operator in air gapped environments, follow the steps for [Installing in an air gap environment](https://www.ibm.com/docs/en/was-liberty/base?topic=operator-installing-in-air-gap-environment) using the pre-release file at https://github.ibm.com/IBMPrivateCloud/cloud-pak/blob/master/repo/case/ibm-websphere-liberty/1.4.0/ibm-websphere-liberty-1.4.0.tgz
 -->
 3. Create custom resources (CRs) to deploy applications and to gather trace/dump:
