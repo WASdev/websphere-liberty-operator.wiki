@@ -60,13 +60,14 @@ spec:
 - Either update image SHA value from wiki or just delete `wlo-catalog` instance and recreate from the wiki page with the latest sha value
 - Complete the install with the default options
 
-<!--
 3. Alternative install options:
-- To install the Operator using kubectl, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.4.0-rc/internal/deploy/kubectl
-- To install the Operator using kustomize, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.4.0-rc/internal/deploy/kustomize/daily
+- To install the Operator using kubectl, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.4.2-rc/internal/deploy/kubectl
+- To install the Operator using kustomize, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.4.2-rc/internal/deploy/kustomize/daily
+<!--
 - To install the Operator in air gapped environments, follow the steps for [Installing in an air gap environment](https://www.ibm.com/docs/en/was-liberty/base?topic=operator-installing-in-air-gap-environment) using the pre-release file at https://github.ibm.com/IBMPrivateCloud/cloud-pak/blob/master/repo/case/ibm-websphere-liberty/1.4.0/ibm-websphere-liberty-1.4.0.tgz
 -->
-3. Create custom resources (CRs) to deploy applications and to gather trace/dump:
+
+4. Create custom resources (CRs) to deploy applications and to gather trace/dump:
 - Sample CRs are available from the OpenShift UI as well as in [this folder](https://github.com/WASdev/websphere-liberty-operator/tree/main/config/samples)
 - Configuration options within the CRs are the same as Open Liberty Operator. 
 <!-- - Follow the [documentation](https://github.com/OpenLiberty/open-liberty-operator/blob/main/doc/user-guide-v1beta2.adoc#configuration) for Open Liberty Operator until the WebSphere Liberty documents are available -->
