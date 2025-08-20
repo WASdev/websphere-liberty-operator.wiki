@@ -197,6 +197,15 @@ spec:
   timespan: 120
 ```
 
+Pre-requisites:
+- Serviceability storage must be configured in WebSphereLibertyApplication
+- The application/pod image must have the following libraries added at image build time:
+```
+USER 0
+RUN command -v yum && pkgcmd=yum || pkgcmd=microdnf && ($pkgcmd update -y && $pkgcmd install -y procps-ng net-tools ncurses hostname)
+USER 1001
+```
+
 ### Optional pull secrets
 
 - [Support optional pull secrets in service account](https://github.com/OpenLiberty/open-liberty-operator/issues/726)
