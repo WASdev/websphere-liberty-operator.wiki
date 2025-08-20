@@ -222,4 +222,4 @@ spec:
 
 ## Known issues/bugs 
 
-- Unable to gather more than one performance data on a particular po: https://github.com/OpenLiberty/open-liberty-operator/issues/755
+- Unable to gather more than one performance data on a particular pod: https://github.com/OpenLiberty/open-liberty-operator/issues/755
