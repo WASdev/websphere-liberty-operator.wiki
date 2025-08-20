@@ -193,7 +193,7 @@ metadata:
   namespace: liberty
 spec:
   interval: 30
-  podName: app-150-786c646f45-s7r9v
+  podName: Specify_Pod_Name_Here
   timespan: 120
 ```
 
