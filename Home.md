@@ -153,6 +153,8 @@ Refer to the Kubernetes documentation for general information on [Taints and Tol
 
 ## New features in 1.5.0
 
+### Autoscaling
+
 - [Support for high availability (autoscaling) with additional metrics](https://github.com/WASdev/websphere-liberty-operator/issues/741) - As of now only CPU-based autoscaling is supported. This feature will add support for memory and other metrics (Kubernetes, [custom metrics](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#scaling-on-custom-metrics)). 
 
 Example:
@@ -177,6 +179,8 @@ spec:
           averageValue: 1k
 ```
 
+### Performance Data
+
 - [Support Day 2 Operation to collect performance data using linperf](https://github.com/OpenLiberty/open-liberty-operator/issues/739). Additional information on lineperf: 
   - https://www.ibm.com/support/pages/mustgather-performance-hang-or-high-cpu-issues-websphere-application-server-linux
   - https://www.ibm.com/support/pages/node/1073532?view=full
@@ -192,7 +196,10 @@ spec:
   podName: app-150-786c646f45-s7r9v
   timespan: 120
 ```
-- [Support optional pull secret](https://github.com/OpenLiberty/open-liberty-operator/issues/726)
+
+### Optional pull secrets
+
+- [Support optional pull secrets in service account](https://github.com/OpenLiberty/open-liberty-operator/issues/726)
 
 ```
 spec:
@@ -200,6 +207,6 @@ spec:
     skipPullSecretValidation: true
 ```
 
-Other changes:
+### Other changes
 - The base of Operator and the catalog souce images are updated from UBI 8 minimal to UBI 9 minimal
 - Operator SDK and other APIs are updated
