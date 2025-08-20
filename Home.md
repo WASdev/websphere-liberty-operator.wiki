@@ -150,3 +150,56 @@ spec:
 Refer to the Kubernetes documentation for general information on [Taints and Tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/).
 
 -->
+
+## New features in 1.5.0
+
+- [Support for high availability (autoscaling) with additional metrics](https://github.com/WASdev/websphere-liberty-operator/issues/741) - As of now only CPU-based autoscaling is supported. This feature will add support for memory and other metrics (Kubernetes, [custom metrics](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#scaling-on-custom-metrics)). 
+
+Example:
+```
+spec:
+  resources:
+    requests:
+      cpu: "0.2"
+      memory: 64Mi
+  autoscaling:
+    maxReplicas: 5
+    minReplicas: 3
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 80
+    metrics:
+    - type: Pods
+      pods:
+        metric:
+          name: packets-per-second
+        target:
+          type: AverageValue
+          averageValue: 1k
+```
+
+- [Support Day 2 Operation to collect performance data using linperf](https://github.com/OpenLiberty/open-liberty-operator/issues/739). Additional information on lineperf: 
+  - https://www.ibm.com/support/pages/mustgather-performance-hang-or-high-cpu-issues-websphere-application-server-linux
+  - https://www.ibm.com/support/pages/node/1073532?view=full
+
+```
+kind: WebSphereLibertyPerformanceData
+apiVersion: liberty.websphere.ibm.com/v1
+metadata:
+  name: websphereliberty-performance-data-sample
+  namespace: liberty
+spec:
+  interval: 30
+  podName: app-150-786c646f45-s7r9v
+  timespan: 120
+```
+- [Support optional pull secret](https://github.com/OpenLiberty/open-liberty-operator/issues/726)
+
+```
+spec:
+  serviceAccount:
+    skipPullSecretValidation: true
+```
+
+Other changes:
+- The base of Operator and the catalog souce images are updated from UBI 8 minimal to UBI 9 minimal
+- Operator SDK and other APIs are updated
