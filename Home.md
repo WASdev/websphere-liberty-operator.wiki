@@ -219,3 +219,7 @@ spec:
 ### Other changes
 - The base of Operator and the catalog souce images are updated from UBI 8 minimal to UBI 9 minimal
 - Operator SDK and other APIs are updated
+
+## Known issues/bugs 
+
+- Unable to run more than one PerformanceData operation on a particular pod: https://github.com/OpenLiberty/open-liberty-operator/issues/755
