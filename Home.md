@@ -42,8 +42,8 @@ metadata:
   name: wlo-catalog
   namespace: openshift-marketplace
 spec:
-  displayName: WebSphere Liberty Catalog 1.4.4-rc.1
-  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:12f9d82a51bff7c0f512a48d255fd17d78394fc95f833bcf6a01fa3e18fd2ad3'
+  displayName: WebSphere Liberty Catalog 1.5.0-rc.1
+  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:7e61368ffa298ba9b624ad92235b16cb39233609cd15dd92dbcc716a63e7e21b'
   sourceType: grpc
 ```
  
@@ -60,12 +60,12 @@ spec:
 - Go to Administration > CustomResourceDefinitions
 - Find `CatalogSource`
 - Click on Instances and find `wlo-catalog`
-- Either update image SHA value from wiki or just delete `wlo-catalog` instance and recreate from the wiki page with the latest sha value
+- Either update image SHA value from wiki or delete `wlo-catalog` instance and recreate from the wiki page with the latest sha value
 - Complete the install with the default options
 
 3. Alternative install options:
-- To install the Operator using kubectl, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.4.4-rc/internal/deploy/kubectl
-- To install the Operator using kustomize, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.4.4-rc/internal/deploy/kustomize/daily
+- To install the Operator using kubectl, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.5.0-rc/internal/deploy/kubectl
+- To install the Operator using kustomize, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.5.0-rc/internal/deploy/kustomize/daily
 <!--
 - To install the Operator in air gapped environments, follow the steps for [Installing in an air gap environment](https://www.ibm.com/docs/en/was-liberty/base?topic=operator-installing-in-air-gap-environment) using the pre-release file at https://github.ibm.com/IBMPrivateCloud/cloud-pak/blob/master/repo/case/ibm-websphere-liberty/1.4.0/ibm-websphere-liberty-1.4.0.tgz
 -->
