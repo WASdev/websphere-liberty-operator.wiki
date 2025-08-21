@@ -195,6 +195,18 @@ spec:
   interval: 30
   podName: Specify_Pod_Name_Here
   timespan: 120
+status:
+  conditions:
+    - lastUpdateTime: '2025-08-20T21:39:51Z'
+      status: 'True'
+      type: Started
+    - lastUpdateTime: '2025-08-20T23:39:51Z'
+      status: 'True'
+      type: Completed
+  observedGeneration: 1
+  performanceDataFile: /serviceability/liberty/app-1-f96f48b98-vcnxn/performanceData/linperf_RESULTS.20250820.213645.tar.gz
+  versions:
+    reconciled: 1.5.0
 ```
 
 Pre-requisites:
