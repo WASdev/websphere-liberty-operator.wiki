@@ -42,8 +42,8 @@ metadata:
   name: wlo-catalog
   namespace: openshift-marketplace
 spec:
-  displayName: WebSphere Liberty Catalog 1.5.2-rc.1-sps
-  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:04021adc0c29c18e64cf70013db861dde7c5e18db7705cf53d15eaa9b6dad3a4'
+  displayName: WebSphere Liberty Catalog 1.6.0-rc.1
+  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:493db3b2ae98dc4867348c0217c3195427f5371b8881facb8b19902846381070'
   sourceType: grpc
 ```
  
@@ -62,11 +62,11 @@ spec:
 - Click on Instances and find `wlo-catalog`
 - Either update image SHA value from wiki or delete `wlo-catalog` instance and recreate from the wiki page with the latest sha value
 - Complete the install with the default options
-
+<!--
 3. Alternative install options:
 - To install the Operator using kubectl, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.5.2/internal/deploy/kubectl
 - To install the Operator using kustomize, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.5.2/internal/deploy/kustomize/daily
-<!--
+
 - To install the Operator in air gapped environments, follow the steps for [Installing in an air gap environment](https://www.ibm.com/docs/en/was-liberty/base?topic=operator-installing-in-air-gap-environment) using the pre-release file at https://github.ibm.com/IBMPrivateCloud/cloud-pak/blob/master/repo/case/ibm-websphere-liberty/1.4.0/ibm-websphere-liberty-1.4.0.tgz
 -->
 
@@ -78,6 +78,7 @@ spec:
 
 Follow the documentation at https://www.ibm.com/docs/en/was-liberty/base?topic=operator-using-websphere-liberty
 
+<!--
 ## New features in 1.5.2
 
 ### File-based Health Checks
@@ -149,6 +150,7 @@ References from Liberty runtime:
 
 - Switched to the AES-256 encryption by default. Existing LTPA keys and password encryption that were already generated with AES-128 will not change and should continue to work.
 
+-->
 
 
 
