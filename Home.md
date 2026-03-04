@@ -98,6 +98,8 @@ stringData:
   aesEncryptionKey: <your-aes-key>
 ```
 
+Note: Secret `wlp-aes-encryption-key` with the AES key takes precedence over the Secret `wlp-password-encryption-key`. Operator will throw a warning when both Secrets are specified.
+
 Liberty Operator handles setting up the server config to provide that AES key to Liberty runtime (in the application Pod). You shouldn't add that yourself.
 
 If you have any passwords in your server config, then you must encrypt those passwords using `securityUtility encode --encoding=aes --base64Key=<your_base64_key> <password>`. 
