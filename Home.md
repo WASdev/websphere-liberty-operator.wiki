@@ -147,4 +147,4 @@ spec:
 ## Known issues
 
 - **Issue**: Additional or duplicate **warnings** are added to Status. Warnings are not cleaned up in some cases. 
-  - **Status**: We are working on a fix. A potential fix is under review (PR is here). A new driver will be provided once the fix is delivered.
+  - **Status**: We are working on a fix. A potential fix is under review (PR is [here](https://github.com/WASdev/websphere-liberty-operator/pull/839)). A new driver will be provided once the fix is delivered.
