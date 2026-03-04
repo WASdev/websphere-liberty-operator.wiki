@@ -78,7 +78,11 @@ spec:
 
 Follow the documentation at https://www.ibm.com/docs/en/was-liberty/base?topic=operator-using-websphere-liberty
 
-### BYO AES-256 key for encryption
+-------
+
+## New features in 1.6.0
+
+### Bring Your Own AES-256 Key
 
 Support for specifying your own AES key for password encryption (i.e. LTPA) is added in WLO 1.6.0.
 
@@ -100,9 +104,13 @@ If you have any passwords in your server config, then you must encrypt those pas
 
 Liberty runtime blog with more info on AES key support: https://openliberty.io/blog/2025/12/02/25.0.0.12.html#aes256
 
-Then, enable password encryption in CR by setting `.spec.managePasswordEncryption` to `true`. More info on 'Managing Password Encryption' is at https://www.ibm.com/docs/en/was-liberty/base?topic=applications-managing-password-encryption. But it doesn't include the AES key support at this time. We'll work with ID to update it. 
+Then, enable password encryption in CR by setting `.spec.managePasswordEncryption` to `true`. 
 
-AES password encryption, when enabled, would apply to LTPA keys and config, when enabled by setting `.spec.manageLTPA` to `true`. More info on LTPA support is at https://www.ibm.com/docs/en/was-liberty/base?topic=applications-configuring-lightweight-third-party-authentication-ltpa.
+More info on 'Managing Password Encryption' is at https://www.ibm.com/docs/en/was-liberty/base?topic=applications-managing-password-encryption. But it doesn't include the AES key support at this time. We'll work with ID to update it. 
+
+AES password encryption, when enabled, would apply to LTPA keys and config, when enabled by setting `.spec.manageLTPA` to `true`. 
+
+More info on LTPA support is at https://www.ibm.com/docs/en/was-liberty/base?topic=applications-configuring-lightweight-third-party-authentication-ltpa.
 
 ### Host Alias
 
@@ -123,7 +131,7 @@ spec:
 
 ### Multiple Pull Secrets
 
-Specify one or multiple pull secrets using the existing `.spec.pull` field in CR.
+Specify one or more pull secrets using the existing `.spec.pullSecret` field in CR. Separate the multiple values using `,`.
 
 Example:
 ```
