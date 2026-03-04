@@ -78,6 +78,61 @@ spec:
 
 Follow the documentation at https://www.ibm.com/docs/en/was-liberty/base?topic=operator-using-websphere-liberty
 
+### BYO AES-256 key for encryption
+
+Support for specifying your own AES key for password encryption (i.e. LTPA) is added in WLO 1.6.0.
+
+You can generate a random AES key using `securityUtility generateAESKey`. Then, you need to create a Secret named `wlp-aes-encryption-key` in the same namespaces as the corresponding WebSphereLibertyApplication CR. The Secret must include the AES key by including a key-value pair with `aesEncryptionKey` - as shown below. 
+
+Example:
+```
+apiVersion: v1
+kind: Secret
+metadata:
+  name: wlp-aes-encryption-key
+stringData:
+  aesEncryptionKey: <your-aes-key>
+```
+
+Liberty Operator handles setting up the server config to provide that AES key to Liberty runtime (in the application Pod). You shouldn't add that yourself.
+
+If you have any passwords in your server config, then you must encrypt those passwords using `securityUtility encode --encoding=aes --base64Key=<your_base64_key> <password>`. 
+
+Liberty runtime blog with more info on AES key support: https://openliberty.io/blog/2025/12/02/25.0.0.12.html#aes256
+
+Then, enable password encryption in CR by setting `.spec.managePasswordEncryption` to `true`. More info on 'Managing Password Encryption' is at https://www.ibm.com/docs/en/was-liberty/base?topic=applications-managing-password-encryption. But it doesn't include the AES key support at this time. We'll work with ID to update it. 
+
+AES password encryption, when enabled, would apply to LTPA keys and config, when enabled by setting `.spec.manageLTPA` to `true`. More info on LTPA support is at https://www.ibm.com/docs/en/was-liberty/base?topic=applications-configuring-lightweight-third-party-authentication-ltpa.
+
+### Host Alias
+
+Specify host aliases using `.spec.hostAliases` in CR. More info on host aliases: https://kubernetes.io/docs/tasks/network/customize-hosts-file-for-pods/
+
+Example:
+```
+spec:
+  applicationImage: APP_IMAGE
+  hostAliases:
+  - ip: "10.10.10.1"
+    hostnames:
+    - test1.ibm.com
+  - ip: "10.10.10.2"
+    hostnames:
+    - test2.ibm.com
+```
+
+### Multiple Pull Secrets
+
+Specify one or multiple pull secrets using the existing `.spec.pull` field in CR.
+
+Example:
+```
+spec:
+  applicationImage: APP_IMAGE
+  pullSecret: scorecard-staging-registry-1,scorecard-staging-registry-2
+```
+
+
 <!--
 ## New features in 1.5.2
 
