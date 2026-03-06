@@ -82,7 +82,7 @@ Follow the documentation at https://www.ibm.com/docs/en/was-liberty/base?topic=o
 
 ## New features in 1.6.0
 
-Note: Known issues with the pre-release driver are listed at the [bottom](https://github.com/WASdev/websphere-liberty-operator/wiki/Home/_edit#known-issues). Please review them before opening new issues.
+Note: Known issues with the pre-release driver are listed at the [bottom](https://github.com/WASdev/websphere-liberty-operator/wiki#known-issues). Please review them before opening new issues.
 
 ### Bring Your Own AES-256 Key
 
