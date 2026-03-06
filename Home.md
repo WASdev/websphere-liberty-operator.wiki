@@ -42,8 +42,8 @@ metadata:
   name: wlo-catalog
   namespace: openshift-marketplace
 spec:
-  displayName: WebSphere Liberty Catalog 1.6.0-rc.1
-  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:76936001c5c56e4d9c271b69917981a56afde9e545f8c6cd1812334464d79dc2'
+  displayName: WebSphere Liberty Catalog 1.6.0-rc.2
+  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:6f0cfe25c9d2f56772ffe169adda4bf8130d0b26ff039519563b7329be10b96d'
   sourceType: grpc
 ```
  
@@ -147,6 +147,6 @@ spec:
 ## Known issues
 
 - **Issue**: Additional or duplicate **warnings** are added to Status. Warnings are not cleaned up in some cases. 
-  - **Status**: We are working on a fix. A new driver will be provided once the fix is delivered.
+  - **Status**: ~We are working on a fix. A new driver will be provided once the fix is delivered.~ **Fixed in 1.6.0-rc.2.**
 - **Issue**: Probes failing on Knative 
-  - **Status**: We believe this is due to the Knative API and are looking to update it. A new driver will be provided once the fix is delivered.
+  - **Status**: ~We believe this is due to the Knative API and are looking to update it. A new driver will be provided once the fix is delivered.~ **Fixed in 1.6.0-rc.2.**
