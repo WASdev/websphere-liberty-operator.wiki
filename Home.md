@@ -86,7 +86,7 @@ Note: Known issues with the pre-release driver are listed at the [bottom](https:
 
 ### Bring Your Own AES-256 Key
 
-Support for specifying your own AES key for password encryption (i.e. LTPA) is added in WLO 1.6.0.
+Support for specifying your own AES key for password encryption (i.e. LTPA) is added in WLO 1.6.0. This feature is specific to Liberty, hence only supported by OLO and WLO, but not RCO.
 
 You can generate a random AES key using `securityUtility generateAESKey`. Then, you need to create a Secret named `wlp-aes-encryption-key` in the same namespaces as the corresponding WebSphereLibertyApplication CR. The Secret must include the AES key by including a key-value pair with `aesEncryptionKey` - as shown below. 
 
