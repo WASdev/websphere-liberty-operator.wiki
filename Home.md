@@ -99,5 +99,7 @@ spec:
   priorityClassName: service-critical
 ```
 
+For more information on pod priority, refer to [Kubernetes documentation](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/).
+
 ## Known issues
 
