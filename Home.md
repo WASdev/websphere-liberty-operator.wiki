@@ -10,6 +10,7 @@
  - Find the existing `pull-secret` secret.
  - Select `Edit Secret`.
  - Click `Add Credentials` to add an entry for the entitled registry. Specify `cp.stg.icr.io` as the registry server address, `cp` as the username, and the entitlement key that you obtained in the previous step as the password.
+
 <!--2. Install the Operator by using the following steps. If you want to use the kubectl or kustomize-based install options then skip steps 2.* and proceed to step 3:
 
 2.1. Create `ImageContentSourcePolicy` for mirroring (this is needed because Operator artifacts are built with production registry reference, but until we GA the images would only be in the staging registry. The entry with `icr.io/appcafe` is not needed for WLO, but it's needed for OLO and RCO, hence included here as well.):
