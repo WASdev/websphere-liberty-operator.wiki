@@ -11,7 +11,7 @@
  - Select `Edit Secret`.
  - Click `Add Credentials` to add an entry for the entitled registry. Specify `cp.stg.icr.io` as the registry server address, `cp` as the username, and the entitlement key that you obtained in the previous step as the password.
 
-<!--2. Install the Operator by using the following steps. If you want to use the kubectl or kustomize-based install options then skip steps 2.* and proceed to step 3:
+Install the Operator by using the following steps. If you want to use the kubectl or kustomize-based install options then skip steps 2.* and proceed to step 3:
 
 2.1. Create `ImageContentSourcePolicy` for mirroring (this is needed because Operator artifacts are built with production registry reference, but until we GA the images would only be in the staging registry. The entry with `icr.io/appcafe` is not needed for WLO, but it's needed for OLO and RCO, hence included here as well.):
  ```yaml
@@ -41,8 +41,8 @@ metadata:
   name: wlo-catalog
   namespace: openshift-marketplace
 spec:
-  displayName: WebSphere Liberty Catalog 1.6.0-rc.3
-  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:5bf16439ed2ecd232db86802e9b309451c5503a6dfa2886a075ca6f5d9839530'
+  displayName: WebSphere Liberty Catalog 1.6.2-rc.2
+  image: 'icr.io/cpopen/websphere-liberty-operator-catalog@sha256:a3a823385a92507a54c6d046aed706d8f5775ca0db972dcac76f1a33424a9c15'
   sourceType: grpc
 ```
  
@@ -62,11 +62,8 @@ spec:
 - Either update image SHA value from wiki or delete `wlo-catalog` instance and recreate from the wiki page with the latest sha value
 - Complete the install with the default options
 
-3. Alternative install options:-->
+3. Alternative install options:
 
-**Note: CatalogSource based install option is not available yet for 1.6.2 release candidate due to the wider infrastructure related issue. When it's available, we'll add the details here and notify.**
-
-2. Install options:
 - To install the Operator using kubectl, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.6.2/internal/deploy/kubectl
 - To install the Operator using kustomize, use the artifacts in https://github.com/WASdev/websphere-liberty-operator/tree/deploy-1.6.2/internal/deploy/kustomize/daily
 <!--
