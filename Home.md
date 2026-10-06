@@ -2,14 +2,14 @@
 
 **Note: This driver is for testing and demo purposes only. Use the instructions at https://ibm.biz/wlo-docs for installing production-ready versions of WebSphere Liberty Operator that are available from the IBM Operators Catalog.**
 
-1. Update your OpenShift cluster with a global pull secret for the cp.stg.icr.io entitled registry:
+1. Update your OpenShift cluster with a global pull secret for the preprod.icr.io entitled registry:
  - Get an entitlement key to the IBM Entitled Container Fulfillment Registry. Log in to [MyIBM Container Software Library](https://wwwpoc.ibm.com/myibm/products-services/containerlibrary) with the IBMid and password that are associated with the entitled software. Click on 'Container software library' on the left and expand the listed item. It should show that you have entitlement for 'all' IBM software. If you are not able to access the library or you don't have entitlement to 'all' IBM software then follow the process under [Obtaining a staging entitlement key](https://github.ibm.com/alchemy-registry/image-iam/blob/master/obtaining_entitlement.md#obtaining-a-staging-entitlement-key) .
  - In the Entitlement keys section, pick an existing key or generate a new key. Select `Copy key` to copy the entitlement key to the clipboard.
- - Use the OpenShift cluster UI to configure the global pull secret with entitled registry (cp.stg.icr.io) credentials.
+ - Use the OpenShift cluster UI to configure the global pull secret with entitled registry (preprod.icr.io) credentials.
  - In the OpenShift cluster UI, click `Workloads` > `Secrets` and select the `openshift-config` namespace.
  - Find the existing `pull-secret` secret.
  - Select `Edit Secret`.
- - Click `Add Credentials` to add an entry for the entitled registry. Specify `cp.stg.icr.io` as the registry server address, `cp` as the username, and the entitlement key that you obtained in the previous step as the password.
+ - Click `Add Credentials` to add an entry for the entitled registry. Specify `preprod.icr.io` as the registry server address, `cp` as the username, and the entitlement key that you obtained in the previous step as the password.
 
 Install the Operator by using the following steps. If you want to use the kubectl or kustomize-based install options then skip steps 2.* and proceed to step 3:
 
@@ -22,13 +22,13 @@ metadata:
 spec:
     repositoryDigestMirrors:
     - mirrors:
-      - cp.stg.icr.io/cp
+      - preprod.icr.io/cp
       source: cp.icr.io/cp
     - mirrors:
-      - cp.stg.icr.io/cp
+      - preprod.icr.io/cpopen
       source: icr.io/cpopen
     - mirrors:
-      - cp.stg.icr.io/cp
+      - preprod.icr.io/cpopen
       source: icr.io/appcafe
  ```
 (To apply the resources, create a file and then copy and paste the contents above on your oc enabled system and run oc apply -f \<fileName>\)
